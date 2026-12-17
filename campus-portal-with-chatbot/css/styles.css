@@ -419,7 +419,7 @@ a:hover {
   justify-content: center;
   padding: 0;
   border: 1px solid var(--line);
-  background: #fff;
+  background: transparent;
   cursor: pointer;
 }
 
@@ -2508,8 +2508,8 @@ a:hover {
     flex-direction: column;
     gap: 10px;
     padding: 15px 36px 22px;
-    border-top: 1px solid #e6e9eb;
-    background: #ffffff;
+    border-top: 1px solid var(--line);
+    background: var(--white);
     box-shadow: 0 14px 24px rgba(13, 35, 63, .09);
   }
 
@@ -2525,11 +2525,12 @@ a:hover {
   }
 
   .nav-list li {
-    border-bottom: 1px solid #edf0f2;
+    border-bottom: 1px solid var(--line);
   }
 
   .nav-list a {
     min-height: 43px;
+    color: var(--ink);
     font-size: 13px;
   }
 
@@ -2538,7 +2539,7 @@ a:hover {
   }
 
   .nav-list a.is-active {
-    color: #9b7534;
+    color: var(--gold);
   }
 
   .nav-contact {

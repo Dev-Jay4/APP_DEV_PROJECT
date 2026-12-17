@@ -452,7 +452,7 @@
     const reducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches;
-    const loaderDuration = reducedMotion ? 300 : 1_250;
+    const loaderDuration = 3_000;
 
     window.setTimeout(() => {
       loader.classList.add('is-leaving');
