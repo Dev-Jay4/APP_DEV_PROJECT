@@ -1,4 +1,4 @@
-window.CTC = {
+﻿window.CTC = {
   colleges: [
     {
       name: 'College of Technical Education',
@@ -112,7 +112,7 @@ window.CTC = {
       'Enrollment validation, student records, and academic documents.',
       'Contact the Registrar to confirm current steps for transcripts, grades, and certified records.',
       'CTC campus',
-      'Call ahead to confirm office hours.',
+      'School hours are Monday–Sunday, 7:00 AM–5:30 PM. Confirm Registrar availability before visiting.',
     ],
     [
       'Library',
@@ -126,7 +126,7 @@ window.CTC = {
       'Student guidance and support inquiries.',
       'Contact CTC to confirm the right person and current student support arrangements.',
       'CTC campus',
-      'Call ahead to confirm office hours.',
+      'School hours are Monday–Sunday, 7:00 AM–5:30 PM. Confirm Guidance Office availability before visiting.',
     ],
     [
       "Cashier's Office",
@@ -162,7 +162,7 @@ window.CTC = {
     ],
     [
       'What are CTC office hours?',
-      'General office hours are not published. Call (054) 299-2224 before visiting to confirm the current schedule.',
+      'Listed school hours are Monday–Sunday, 7:00 AM–5:30 PM. Individual office schedules may vary; call (054) 299-2224 to confirm before visiting.',
     ],
   ],
 
@@ -185,99 +185,99 @@ window.CTC = {
   ],
 
   getAnswer(question) {
-    const query = question.toLowerCase().replace(/[’']/g, '');
+    const query = question.toLowerCase().replace(/[’']/g, '').replace(/[^\p{L}\p{N}\s]/gu, ' ');
     const answers = [
       {
         match: /history|founded|established|how old|1984/,
         response:
-          'The CTC crest displays the year 1984. The public portal does not provide a detailed school history or timeline. Contact CTC for more historical information.',
+          'CTC history\n• The official crest displays the year 1984.\n• The public portal does not include a full school history or timeline.',
       },
       {
         match: /vision|mission|school values/,
         response:
-          'The public CTC portal does not publish school-wide vision and mission statements. The crest carries the words “Knowledge, Skills, Discipline.” Contact CTC for its current approved statements.',
+          'VISION\n“The Ceguera Technological Colleges sees itself as an excellent for higher, technical and K-12 basic education and accredited center for nominal training and competency assessment.”\n\nMISSION\n“The Ceguera Technological Colleges dedicates itself to the enhancement of a progressive way of life of the people in the service area through its institutional program deliveries.”\n\nCTC crest: Knowledge · Skills · Discipline.',
       },
       {
         match: /program|course|degree|study|major|offerings/,
         response:
-          'CTC lists programs in Technical Education (BET, BTVTEd, and BTLEd), Criminology (BS Criminology), Business Management (BSOA and BSBA), and Information Technology (BSIT). See the Programs section for listed specializations.',
+          'CTC programs\n• Technical Education: BET, BTVTEd, BTLEd\n• Criminology: BS Criminology\n• Business Management: BSOA, BSBA\n• Information Technology: BSIT\nSee the Programs section for specializations.',
       },
       {
         match: /enroll|enrollment requirement|entrance requirement|admission document|documents.*enroll/,
         response:
-          'The published entrance checklist includes: high school or Senior High School report card (F-138/SF9); Certificate of Good Moral Character; F-137 for graduates; PSA/NSO birth certificate copy; Certificate of Honorable Dismissal and Transcript of Records for transferees; 3 1×1, 2 2×2, and 5 passport-size photos; Police Clearance; NARCOM or NBI Clearance; and a Medical Examination Report. Confirm the current list with the Registrar before submitting.',
+          'ENROLLMENT CHECKLIST\n• High school or SHS report card (F-138/SF9)\n• Certificate of Good Moral Character\n• F-137 for graduates\n• PSA birth certificate copy\n• 3 1×1, 2 2×2, and 5 passport-size photos\nTransferees also need a Certificate of Honorable Dismissal and Transcript of Records. Confirm the current checklist with the Registrar.',
       },
       {
         match: /library.*(service|borrow|resource|book)|\b(borrow|borrowing|library services)\b/,
         response:
-          'The public CTC portal does not list specific library services, borrowing rules, or research arrangements. Contact the school to confirm current library access and services.',
+          'LIBRARY SERVICES\nThe portal lists learning resources, access, and borrowing arrangements. Contact CTC to confirm current access, research support, and borrowing details.',
       },
       {
         match: /library|where.*library/,
         response:
-          'The public CTC portal does not list the library room number. The campus is at Highway 1, Francia, Iriga City; ask the campus office for the current library location and access arrangements.',
+          'LIBRARY LOCATION\nThe portal does not list the library room number. The campus is at Highway 1, Francia, Iriga City. Ask the campus office to confirm the library location and access arrangements.',
       },
       {
         match: /registrar|where.*records office/,
         response:
-          'The Registrar handles admission validation and academic records, but the public portal does not list the office room number. Call (054) 299-2224 to confirm where and when to visit.',
+          'REGISTRAR’S OFFICE\n1. Enter through the gate and turn right.\n2. At the CSS area, turn left.\n3. At the swinging chairs, turn right.\nThe Registrar’s Office is at Window 1.',
       },
       {
         match: /cashier|tuition|payment|school fee|fee schedule/,
         response:
-          'The public portal does not list the Cashier’s Office room or current payment schedule. Call (054) 299-2224 to confirm payment instructions, balances, and office location.',
+          'CASHIER’S OFFICE\nLocated near the Registrar’s Office. Contact CTC for current payment instructions, balances, and office availability.',
       },
       {
         match: /guidance|counsel|student wellbeing/,
         response:
-          'The public CTC portal does not list the Guidance Office room or walk-in schedule. Contact CTC at (054) 299-2224 or ceguerairiga@gmail.com to ask about student support.',
+          'GUIDANCE OFFICE\nLocated near the Registrar’s Office.\nFor student support, call (054) 299-2224 or email ceguerairiga@gmail.com.',
       },
       {
         match: /student services|available services|what services|support services/,
         response:
-          'The portal lists Registrar, Library, Guidance, Cashier, IT, and Admissions and Enrollment support. It also links to enrollment status, student information systems, and program information. Contact CTC to confirm current office services and locations.',
+          'STUDENT SERVICES\n• Registrar: enrollment validation and academic records\n• Library: learning resources and borrowing arrangements\n• Guidance: student support\n• Cashier: payment and enrollment-fee questions\n• IT: online student systems\n• Admissions and Enrollment: pre-enrollment and application status\nContact CTC to confirm current services and office locations.',
       },
       {
         match: /upcoming|activities|events|calendar/,
         response:
-          'The public CTC portal currently lists no future activity dates. Check the Announcements section or contact the school for confirmed schedules.',
+          'UPCOMING ACTIVITIES\nThe Announcements section currently shows no future activity dates. Check it for updates or contact CTC for confirmed schedules.',
       },
       {
         match: /office hours|opening hours|business hours|when.*open|schedule|what time/,
         response:
-          'General office hours are not published on the public CTC portal. Please call (054) 299-2224 before visiting to confirm the current schedule.',
+          'SCHOOL HOURS\nMonday–Sunday\n7:00 AM–5:30 PM\nIndividual office schedules may vary. Call (054) 299-2224 to confirm before visiting.',
       },
       {
         match: /grade|transcript|copy.*record|academic record|school record/,
         response:
-          'Contact the Registrar to confirm the current steps, requirements, and fees for grades, transcripts, or certified records. Call (054) 299-2224; the full request process is not published online.',
+          'GRADES AND RECORDS\nThe Registrar handles student records and academic documents. Contact the office to confirm the request steps, requirements, and fees.\nPhone: (054) 299-2224\nThe full process is not published online.',
       },
       {
         match: /inquiry|feedback|message|contact form|submit.*question/,
         response:
-          'Use the inquiry form in the Contact section. Fill in your details and choose “Prepare inquiry” to open your email app with a message addressed to ceguerairiga@gmail.com. This static portal has no backend, so it does not send or store the inquiry.',
+          'SEND AN INQUIRY\n1. Open the Contact section and complete the form.\n2. Choose “Prepare inquiry” to open your email app.\nThe message is addressed to ceguerairiga@gmail.com. This portal does not send or store it.',
       },
       {
         match: /contact|phone|telephone|email|address|location/,
         response:
-          'CTC is at Highway 1, Francia, Iriga City, Camarines Sur. Call (054) 299-2224 or email ceguerairiga@gmail.com. The Contact section also links to the official website and Facebook page.',
+          'CONTACT CTC\nAddress: Highway 1, Francia, Iriga City, Camarines Sur\nPhone: (054) 299-2224\nEmail: ceguerairiga@gmail.com\nThe Contact section links to the official website and Facebook page.',
       },
       {
         match: /apply|application status|pre.?enrollment/,
         response:
-          'CTC applicants can submit the appropriate pre-enrollment form and check application status through the official online portal. Approved applicants should check their email for portal instructions. Visit the official CTC website for the current enrollment process.',
+          'APPLY TO CTC\n1. Submit the appropriate pre-enrollment form through the online portal.\n2. Check your application status online.\nApproved applicants should check their email for portal instructions. Visit the official CTC website for the current process.',
       },
       {
         match: /portal|password|login|technical support/,
         response:
-          'CTC provides online student and faculty systems. Follow the instructions provided by the school for access, and contact CTC if you need help. Never share your password in an inquiry.',
+          'PORTAL HELP\nCTC provides online student and faculty systems. Follow the school’s access instructions and contact CTC if you need help.\nKeep your password private; do not include it in an inquiry.',
       },
     ];
 
     const answer = answers.find(({ match }) => match.test(query));
     return (
       answer?.response ??
-      'I can answer questions about CTC history, vision and mission, programs, enrollment, offices, student services, activities, hours, records, and inquiries. Try one of the suggested questions.'
+      'I can help with CTC history, vision and mission, programs, enrollment, offices, student services, activities, school hours, records, and inquiries.\nChoose a suggested question or try asking about one of these topics.'
     );
   },
 };

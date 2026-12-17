@@ -202,7 +202,7 @@
       ${isService ? `
         <dl class="modal-meta">
           <div><dt>Location</dt><dd>CTC campus; contact the school to confirm the current office location.</dd></div>
-          <div><dt>Hours</dt><dd>Current office hours are not published online. Please call ahead.</dd></div>
+          <div><dt>Hours</dt><dd>Listed school hours are Monday–Sunday, 7:00 AM–5:30 PM. Please call ahead to confirm individual office schedules.</dd></div>
         </dl>
       ` : ''}
       <div class="modal-actions">
@@ -347,7 +347,6 @@
         addChatMessage(
           "Hello, I'm the CTC campus assistant. Ask me about programs, enrollment, records, or student services.",
         );
-        conversation.append(quickReplies);
         conversation.scrollTop = conversation.scrollHeight;
       }
     });
